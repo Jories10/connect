@@ -65,6 +65,11 @@ export interface LocalPost {
 export type Post = ApiPost | LocalPost;
 export type PostId = ApiPost['id'] | LocalPost['id'];
 
+/** Narrow a post using the local-record discriminator. */
+export function isLocalPost(post: Post): post is LocalPost {
+  return 'source' in post && post.source === 'local';
+}
+
 /** JSONPlaceholder comment response shape. */
 export interface ApiComment {
   postId: number;
@@ -87,10 +92,18 @@ export interface LocalComment {
 
 export type Comment = ApiComment | LocalComment;
 
+/** Narrow a comment using the local-record discriminator. */
+export function isLocalComment(comment: Comment): comment is LocalComment {
+  return 'source' in comment && comment.source === 'local';
+}
+
 /** Likes store IDs, never post objects; presence means liked, absence unliked. */
 export type LikeIds = PostId[];
 
-/** JSON array values stored under the matching localStorage key. */
+/**
+ * Aggregate of the persisted collections, not the value stored under one
+ * individual localStorage key.
+ */
 export interface PersistedData {
   posts: LocalPost[];
   comments: LocalComment[];
