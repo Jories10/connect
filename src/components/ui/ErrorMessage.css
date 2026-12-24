@@ -1,0 +1,16 @@
+.ui-error-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  border: var(--border-width) solid var(--color-error);
+  border-radius: var(--radius-default);
+  padding: var(--space-4);
+  background-color: var(--color-error-subtle);
+  color: var(--color-error);
+}
+
+.ui-error-message p {
+  flex: 1 1 16rem;
+  margin: 0;
+}

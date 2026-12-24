@@ -1,0 +1,30 @@
+.ui-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  border: var(--card-border);
+  border-radius: var(--radius-large);
+  padding: var(--space-8);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.ui-empty-state__title {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-section-heading);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-empty-state__description {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.ui-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
