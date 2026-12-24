@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { AppLayout } from './components/layout/AppLayout'
 import ExplorePage from './pages/ExplorePage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -14,13 +15,15 @@ function App() {
       <LocalPostsProvider>
         <LocalCommentsProvider>
           <LikesProvider>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/explore" element={<ExplorePage />} />
-              <Route path="/users/:userId" element={<ProfilePage />} />
-              <Route path="/posts/:postId" element={<PostDetailsPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
+            <AppLayout>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/explore" element={<ExplorePage />} />
+                <Route path="/users/:userId" element={<ProfilePage />} />
+                <Route path="/posts/:postId" element={<PostDetailsPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </AppLayout>
           </LikesProvider>
         </LocalCommentsProvider>
       </LocalPostsProvider>
